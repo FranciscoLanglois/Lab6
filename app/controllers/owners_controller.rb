@@ -1,4 +1,5 @@
 class OwnersController < ApplicationController
+	before_action :set_owner, only: [:show, :edit, :update, :destroy]
 	def index
 		@owners = Owner.includes(:pets).all 
 	end

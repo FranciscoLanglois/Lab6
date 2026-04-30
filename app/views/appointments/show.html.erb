@@ -14,7 +14,10 @@
 <h3><strong>Reason:</strong><%= @appointment.reason %></h1>
 <h3><strong>Status:</strong><%= @appointment.status %></h1>
 </div>
-
+<div class="card-header d-flex justify-content-between align-items-center">
+    <h3 class="h5 mb-0">Treatments</h3>
+    <%= link_to "New Treatment", new_appointment_treatment_path(@appointment), class: "btn btn-sm btn-success" %>
+</div>
 <div class = "conteiner"> 
 <div class="d-flex justify-content-center">
 <table class="table table-striped table-hover table-bordered text-center w-75">
@@ -39,5 +42,9 @@
     <% end %>
   </tbody>
 </table>
+</div>
+<div class="mt-4 pt-3 border-top">
+  <%= link_to "Edit", edit_treatment_path(@treatment), class: "btn btn-warning" %>
+  <%= button_to "Delete", treatment_path(@treatment), method: :delete, data: { turbo_confirm: "Are you sure?" }, class: "btn btn-danger d-inline-block ms-2" %>
 </div>
 </div>

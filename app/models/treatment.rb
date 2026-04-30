@@ -4,6 +4,6 @@ class Treatment < ApplicationRecord
     validates :administered_at, presence: true
     validates :appointment, presence: true
     validates :dosage, presence: true
-    validaetes :notes, presence: true
+    validates :notes, presence: true
     validates :medication, presence: true
 end

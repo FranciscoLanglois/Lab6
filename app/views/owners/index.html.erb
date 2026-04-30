@@ -5,6 +5,10 @@
     <%= link_to "Vets", vets_path, class: "btn btn-primary" %>
     <%= link_to "Appointments", appointments_path, class: "btn btn-primary" %>
   </div>
+  <div class="d-flex justify-content-between align-items-center mb-4">
+  <h1>Owners</h1>
+  <%= link_to "New Owner", new_owner_path, class: "btn btn-primary" %>
+</div>
 </div>
 <div class = "conteiner"> 
 <div class="d-flex justify-content-center">
@@ -16,6 +20,7 @@
       <th>Email</th>
       <th>Phone</th>
       <th>Address</th>
+      <th class="text-end">Actions</th>
     </tr>
   </thead>
   <tbody>
@@ -26,15 +31,16 @@
         <td><%= owner.email %></td>
         <td><%= owner.phone %></td>
         <td><%= owner.address %></td>
+        <td class="text-end">
+          <div class="btn-group">
+            <%= link_to "Edit", edit_owner_path(owner), class: "btn btn-sm btn-outline-warning" %>
+            <%= button_to "Delete", owner_path(owner), method: :delete, data: { turbo_confirm: "Are you sure?" }, class: "btn btn-sm btn-outline-danger" %>
+          </div>
+        </td>
       </tr>
     <% end %>
   </tbody>
 </table>
 </div>
-<div class="d-flex justify-content-center p-3">
-  <div class="btn-group" role="group">
-    <%= link_to 'Edit', edit_owner_path(owner), class: "btn btn-sm btn-warning" %>
-    <%= button_to 'Delete', owner, method: :delete, class: "btn btn-sm btn-danger d-inline" %>
-  </div>
-  </div>
+
 </div>
