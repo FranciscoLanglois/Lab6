@@ -31,4 +31,10 @@
   </tbody>
 </table>
 </div>
+ <div class="d-flex justify-content-center p-3">
+  <div class="btn-group" role="group">
+    <%= link_to 'Edit', edit_vet_path(vet), class: "btn btn-sm btn-warning" %>
+    <%= button_to 'Delete', vet, method: :delete, class: "btn btn-sm btn-danger d-inline" %>
+  </div>
+  </div>
 </div>

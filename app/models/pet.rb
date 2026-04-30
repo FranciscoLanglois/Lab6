@@ -7,7 +7,9 @@ class Pet < ApplicationRecord
     validates :date_of_birth, presence: true
     validate :validation_date
     validates :weight, presence: true, numericality: {greater_than: 0}
-    validates :owner, presence: true
+    validates :breed, presence: true
+    validates :owner_id, presence: true
+
     def validation_date
         if date_of_birth > Date.today
         errors.add(:date_of_birth)
